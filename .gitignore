@@ -1,0 +1,39 @@
+# Real APRS-IS passcode — see README.md. Never commit this.
+igate.secrets
+aprsfi.secrets
+
+# Generated at runtime: rendered direwolf.conf, container logs, etc.
+run/
+__pycache__/
+
+# Pi login password and WiFi pre-shared keys. Never commit this.
+pi.secrets
+
+# Downloaded and generated Raspberry Pi images.
+pi-build/
+
+# Per-machine configuration: DEPLOY_MODE, RADIO, WEB_* and hardware overrides for
+# one machine only. See igate.local.conf.example. Never commit this.
+igate.local.conf
+
+
+# scratch notes
+scratch_notes.txt
+
+# Frame-log archives pulled off the Pi. `run/` is tmpfs, so these are the only
+# copy of a measurement window once the station reboots -- but they are large
+# and every position report in them is a real station's coordinates, including
+# this one's. Keep them, do not publish them. Since 2026-12-23 they live in the
+# private hamradio-source repository (lab-notebook/aprs-igate/) and these
+# names are symlinks to it; no trailing slash, so the symlinks match too.
+archive-*
+
+# heard_both_ways.py output. The PNG aggregates into 4- and 25-mile cells and
+# is safe to publish; rx_frames.tsv and the folium page carry one row per
+# position report, which is where real stations' cars were. Same rule as
+# archive-*: keep them, do not publish them.
+analysis-out
+
+# Vendor downloads (Digirig Zero docs and software): fetched by
+# tools/fetch_digirig_zero.sh, not ours to redistribute in this repo.
+vendor/
